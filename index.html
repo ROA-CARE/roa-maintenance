@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROA CARE - قريباً</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Tajawal", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f0f23 100%
+        );
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Animated Background Particles */
+      .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 128, 0, 0.6);
+        border-radius: 50%;
+        animation: float 15s infinite;
+        opacity: 0;
+      }
+
+      .particle:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        left: 20%;
+        animation-delay: 2s;
+      }
+      .particle:nth-child(3) {
+        left: 30%;
+        animation-delay: 4s;
+      }
+      .particle:nth-child(4) {
+        left: 40%;
+        animation-delay: 1s;
+      }
+      .particle:nth-child(5) {
+        left: 50%;
+        animation-delay: 3s;
+      }
+      .particle:nth-child(6) {
+        left: 60%;
+        animation-delay: 5s;
+      }
+      .particle:nth-child(7) {
+        left: 70%;
+        animation-delay: 2.5s;
+      }
+      .particle:nth-child(8) {
+        left: 80%;
+        animation-delay: 4.5s;
+      }
+      .particle:nth-child(9) {
+        left: 90%;
+        animation-delay: 1.5s;
+      }
+      .particle:nth-child(10) {
+        left: 15%;
+        animation-delay: 3.5s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* Main Container */
+      .container {
+        text-align: center;
+        z-index: 10;
+        padding: 40px;
+        max-width: 900px;
+        width: 100%;
+      }
+
+      /* Logo */
+      .logo {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 30px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 10px 40px rgba(255, 128, 0, 0.4);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 15px 50px rgba(255, 128, 0, 0.6);
+        }
+      }
+
+      /* Main Title */
+      .main-title {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 15px;
+        text-shadow: 0 4px 20px rgba(255, 128, 0, 0.3);
+        animation: slideDown 1s ease-out;
+      }
+
+      .main-title span {
+        background: linear-gradient(135deg, #ff8000, #ffb366);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Subtitle */
+      .subtitle {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 50px;
+        animation: fadeIn 1.5s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Live Clock & Date */
+      .datetime-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 50px;
+        animation: slideUp 1s ease-out 0.3s both;
+      }
+
+      .date-box,
+      .time-box {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px 35px;
+        min-width: 180px;
+      }
+
+      .date-box i,
+      .time-box i {
+        font-size: 24px;
+        color: #ff8000;
+        margin-bottom: 10px;
+      }
+
+      .date-value,
+      .time-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .date-label,
+      .time-label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 5px;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Countdown Timer */
+      .countdown-wrapper {
+        margin-bottom: 50px;
+        animation: scaleIn 1s ease-out 0.6s both;
+      }
+
+      .countdown-title {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 25px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .countdown-item {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 128, 0, 0.2),
+          rgba(255, 128, 0, 0.05)
+        );
+        border: 2px solid rgba(255, 128, 0, 0.3);
+        border-radius: 20px;
+        padding: 25px 20px;
+        min-width: 120px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .countdown-item:hover {
+        transform: translateY(-5px);
+        border-color: #ff8000;
+        box-shadow: 0 15px 40px rgba(255, 128, 0, 0.3);
+      }
+
+      .countdown-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        animation: shine 3s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -100%;
+        }
+        50%,
+        100% {
+          left: 100%;
+        }
+      }
+
+      .countdown-number {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 10px;
+        text-shadow: 0 0 20px rgba(255, 128, 0, 0.5);
+      }
+
+      .countdown-label {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Social Links */
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        animation: fadeIn 1.5s ease-out 1s both;
+      }
+
+      .social-link {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover {
+        background: #ff8000;
+        border-color: #ff8000;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(255, 128, 0, 0.4);
+      }
+
+      /* Progress Bar */
+      .progress-wrapper {
+        margin: 40px auto 0;
+        max-width: 400px;
+        animation: fadeIn 1.5s ease-out 1.2s both;
+      }
+
+      .progress-text {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+      }
+
+      .progress-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 75%;
+        background: linear-gradient(90deg, #ff8000, #ffb366);
+        border-radius: 10px;
+        animation: progressPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes progressPulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .main-title {
+          font-size: 2.2rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+          padding: 0 20px;
+        }
+
+        .datetime-wrapper {
+          flex-direction: column;
+          gap: 15px;
+          align-items: center;
+        }
+
+        .date-box,
+        .time-box {
+          min-width: 200px;
+          padding: 15px 25px;
+        }
+
+        .countdown {
+          gap: 10px;
+        }
+
+        .countdown-item {
+          min-width: 80px;
+          padding: 15px 10px;
+        }
+
+        .countdown-number {
+          font-size: 2.2rem;
+        }
+
+        .countdown-label {
+          font-size: 0.7rem;
+        }
+      }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Animated Particles -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <div class="container">
+      <!-- Logo -->
+      <div class="logo">
+        <img src="https://cdn.salla.sa/QdEvpw/jRTpKBCGDVOWptbxubWniVcFP9TQQXV1GO7wY2V5.png" alt="ROA CARE">
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="main-title">انتظرونا في <span>حلتنا الجديدة</span></h1>
+      <p class="subtitle">نعمل بجد لنقدم لكم تجربة تسوق استثنائية</p>
+
+      <!-- Live Clock & Date -->
+      <div class="datetime-wrapper">
+        <div class="date-box">
+          <i class="fas fa-calendar-alt"></i>
+          <div class="date-value" id="currentDate">--</div>
+          <div class="date-label">التاريخ</div>
+        </div>
+        <div class="time-box">
+          <i class="fas fa-clock"></i>
+          <div class="time-value" id="currentTime">--:--:--</div>
+          <div class="time-label">الوقت الحالي</div>
+        </div>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="countdown-wrapper">
+        <div class="countdown-title">⏱️ الوقت المتبقي للإطلاق</div>
+        <div class="countdown">
+          <div class="countdown-item">
+            <div class="countdown-number" id="days">00</div>
+            <div class="countdown-label">يوم</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="hours">00</div>
+            <div class="countdown-label">ساعة</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="minutes">00</div>
+            <div class="countdown-label">دقيقة</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="seconds">00</div>
+            <div class="countdown-label">ثانية</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="social-links">
+        <a
+          href="https://instagram.com/roa_care"
+          class="social-link"
+          target="_blank"
+        >
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a
+          href="https://tiktok.com/@roa_care"
+          class="social-link"
+          target="_blank"
+        >
+          <i class="fab fa-tiktok"></i>
+        </a>
+        <a
+          href="https://twitter.com/roa_care"
+          class="social-link"
+          target="_blank"
+        >
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a
+          href="https://wa.me/966XXXXXXXXX"
+          class="social-link"
+          target="_blank"
+        >
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrapper">
+        <div class="progress-text">تقدم العمل: 75%</div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== تاريخ الإطلاق - غيّره حسب حاجتك =====
+      const launchDate = new Date("2026-01-06T00:00:00").getTime();
+
+      // ===== تحديث الساعة والتاريخ =====
+      function updateDateTime() {
+        const now = new Date();
+
+        // Arabic months
+        const arabicMonths = [
+          "يناير",
+          "فبراير",
+          "مارس",
+          "أبريل",
+          "مايو",
+          "يونيو",
+          "يوليو",
+          "أغسطس",
+          "سبتمبر",
+          "أكتوبر",
+          "نوفمبر",
+          "ديسمبر",
+        ];
+
+        // Arabic days
+        const arabicDays = [
+          "الأحد",
+          "الإثنين",
+          "الثلاثاء",
+          "الأربعاء",
+          "الخميس",
+          "الجمعة",
+          "السبت",
+        ];
+
+        // Format date
+        const day = arabicDays[now.getDay()];
+        const date = now.getDate();
+        const month = arabicMonths[now.getMonth()];
+        const year = now.getFullYear();
+
+        document.getElementById(
+          "currentDate"
+        ).textContent = `${day} ${date} ${month} ${year}`;
+
+        // Format time
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById(
+          "currentTime"
+        ).textContent = `${hours}:${minutes}:${seconds}`;
+      }
+
+      // ===== تحديث العد التنازلي =====
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = launchDate - now;
+
+        if (distance < 0) {
+          // Countdown finished
+          document.getElementById("days").textContent = "00";
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(
+          2,
+          "0"
+        );
+        document.getElementById("hours").textContent = String(hours).padStart(
+          2,
+          "0"
+        );
+        document.getElementById("minutes").textContent = String(
+          minutes
+        ).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(
+          seconds
+        ).padStart(2, "0");
+      }
+
+      // Initialize and update every second
+      updateDateTime();
+      updateCountdown();
+      setInterval(updateDateTime, 1000);
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>
